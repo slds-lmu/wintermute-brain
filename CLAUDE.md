@@ -11,13 +11,6 @@ working *on the wiki* follow that repo's `CLAUDE.md` and the `brain` skill
 - Design lives in `specs/` (00–06 accepted 2026-11-05; status in each
   header). Change a spec before changing behaviour; if implementation
   shows a spec is wrong, fix the spec, then the code.
-- `specs/implementation-status.md`: what is built, tested and open.
-  `specs/parked.md`: ideas for after v1/v2 (priority items on top).
-- Discussion goes into docs (`specs/…`), not the console; keep console
-  replies short. Temporary session notes are allowed but must be folded
-  into proper files and deleted.
-- Do not resolve open questions yourself: list options with a
-  recommendation and leave the decision to the owner.
 
 ## Rules for this repo
 
