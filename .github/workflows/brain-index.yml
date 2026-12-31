@@ -36,7 +36,7 @@ jobs:
         with:
           app-id: ${{ secrets.BRAIN_APP_ID }}
           private-key: ${{ secrets.BRAIN_APP_PRIVATE_KEY }}
-          repositories: ${{ github.event.repository.name }},wintermute-brain
+          repositories: ${{ github.event.repository.name }}
 
       - uses: actions/checkout@v4
         with:
@@ -44,12 +44,13 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app.outputs.token }}
 
+      # The code repo is public, so the job's own token can read it. The
+      # brain GitHub App is not installed there.
       - uses: actions/checkout@v4
         with:
           repository: slds-lmu/wintermute-brain
           ref: ${{ inputs.code-ref }}
           path: code
-          token: ${{ steps.app.outputs.token }}
 
       - uses: actions/setup-python@v5
         with:
