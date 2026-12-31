@@ -4,7 +4,6 @@
 #     check:
 #       uses: slds-lmu/wintermute-brain/.github/workflows/brain-check.yml@main
 #       with: { code-ref: main }
-#       secrets: inherit
 # Runs on every PR and every push to main of the content repo:
 #   - mechanical lint with the lock and human-line rules for agent
 #     commits (author listed in agents.txt);
@@ -20,11 +19,6 @@ on:
         description: ref of slds-lmu/wintermute-brain to run (main for now)
         required: true
         type: string
-    secrets:
-      BRAIN_APP_ID:
-        required: true
-      BRAIN_APP_PRIVATE_KEY:
-        required: true
 
 jobs:
   check:
@@ -36,21 +30,13 @@ jobs:
           fetch-depth: 0         # lint needs history for blame, stale and raw-immutable checks
           lfs: false             # text files are enough for lint
 
-      # The code repo is private; the content repo's own token cannot read
-      # it, the brain GitHub App (installed on both) can.
-      - uses: actions/create-github-app-token@v1
-        id: app
-        with:
-          app-id: ${{ secrets.BRAIN_APP_ID }}
-          private-key: ${{ secrets.BRAIN_APP_PRIVATE_KEY }}
-          repositories: wintermute-brain
-
+      # The code repo is public, so the job's own token can read it. The
+      # brain GitHub App is not installed there.
       - uses: actions/checkout@v4
         with:
           repository: slds-lmu/wintermute-brain
           ref: ${{ inputs.code-ref }}
           path: code
-          token: ${{ steps.app.outputs.token }}
 
       - uses: actions/setup-python@v5
         with:

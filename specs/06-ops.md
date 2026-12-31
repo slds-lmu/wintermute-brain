@@ -107,7 +107,7 @@ one command sets everything up and checks it; one command starts work.
   (03 § 3); re-index qmd. No webhook, so
   the server needs no inbound access from the internet.
 - **GitHub access: a GitHub App** (`wintermute-brain`) installed on
-  the code repo and the content repo only, with the rights to open PRs
+  the content repo only (the code repo is public), with the rights to open PRs
   and comment on the "Brain health" issue; it is also the ruleset's
   bypass actor for the index Action.
   No seat, short-lived tokens. Its commits carry the git author
@@ -254,7 +254,7 @@ images.
 Members use personal GitHub tokens with read access to the content repo.
 The compile worker uses a separate internal service credential for MCP.
 Only the public MCP and health routes are exposed by Caddy. The GitHub
-App is installed on the code and content repos; git and gh renew their
+App is installed on the content repo only; git and gh renew their
 installation tokens without periodic worker restarts.
 
 Operational details and validation commands are in server/README.md.

@@ -178,9 +178,9 @@ runs, so clients lose nothing.
 
 The App requires Contents, Pull requests, and Issues write access, plus
 Actions read access for merge verification. It is installed on the
-code and content repositories. The credential helper and gh wrapper renew installation
-tokens before expiry. The worker does not require periodic restarts or a
-personal deployment token.
+content repository only; the code repository is public. The credential helper and gh
+wrapper renew installation tokens before expiry. The worker does not require periodic
+restarts or a personal deployment token.
 
 ## IMAGE BUILD AND DEPLOYMENT
 
